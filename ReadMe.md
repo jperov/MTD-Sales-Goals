@@ -10,7 +10,7 @@ Two tables were joined together to create this report. The **"Daily_Store_Goals"
 <br>
 
 **Table 1: Daily_Store_Goals**
-* **Data:** All stores sales goals for each day in February 2026
+* **Data:** Each stores sales goal for each day in February 2026
 * **Number of Rows:** 700
 
   **Schema:**
@@ -20,7 +20,7 @@ Two tables were joined together to create this report. The **"Daily_Store_Goals"
 <br>
 
 **Table 2: Store_Item_Sales**
-* **Data:** All stores item-level sales in February 2026
+* **Data:** All item-level sales of all stores in February 2026
 * **Number of Rows:** 51k
 
   **Schema:**
@@ -35,10 +35,10 @@ Two tables were joined together to create this report. The **"Daily_Store_Goals"
 WITH
 daily_goals AS (
   SELECT
-    CAST(date AS DATE) AS date,
+    CAST(date AS DATE) AS Date,
     TRIM(Location) AS Store,
     Goal
-  FROM Portfolio_Data.Daily_Store_Goals
+  FROM Daily_Store_Goals
 ),
 
 -- Aggregates total sales per store and day while excluding bag fees and gift card sales.
@@ -47,7 +47,7 @@ sales_per_store AS (
     Date,
     TRIM(Location) AS Store,    
     ROUND(SUM(Net_sales), 2) AS Net_Sales
-  FROM Portfolio_Data.Store_Item_Sales
+  FROM Store_Item_Sales
   WHERE
     LOWER(product_name) <> 'bag_fee' AND LOWER(product_name) <> 'gift_card'
   GROUP BY Date, Location
@@ -66,7 +66,8 @@ combined AS (
     AND g.Store = s.Store
   WHERE
     g.Date <= (select MAX(date) from sales_per_store)
-    -- This report was updated at the start of each day. In order to show the correct MTD goal for each store, the total goal was calculated up to the prior day to match the date the sales table was updated to.
+    /*This report was updated at the start of each day. In order to show the correct MTD goal for each store,
+      the total goal was calculated up to the prior day to match the date the sales table was updated to. */
 ),
 
 -- Aggregates daily store data to MTD (one row per store).
@@ -81,7 +82,7 @@ mtd_summary AS (
 )
 
 SELECT
-   COALESCE(Store, 'Company Total') AS Store,
+  COALESCE(Store, 'Company Total') AS Store,
   `MTD Sales Goal`,
   `MTD Sales`,
   Difference,
