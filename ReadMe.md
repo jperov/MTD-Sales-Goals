@@ -5,7 +5,7 @@ The MTD Sales Goals report compares each store's month-to-date sales against it'
 
 ## Dataset
 
-Two tables were joined together to create this report. The **"Daily_Store_Goals"** table and the **"Store_Item_Sales"** table. Details on boht tables are shown below.
+Two tables were joined together to create this report. The **"Daily_Store_Goals"** table and the **"Store_Item_Sales"** table. Details on both tables are shown below.
 
 <br>
 
@@ -28,6 +28,10 @@ Two tables were joined together to create this report. The **"Daily_Store_Goals"
   <img src="images/Schema_Sales_Table.PNG" width="200" alt="schema">
 
 <br>
+
+<br>
+
+_*Data was anonymized to maintain confidentiality of real company data._
 
 ## SQL Query Used
 ```SQL
